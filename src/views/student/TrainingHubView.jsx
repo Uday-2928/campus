@@ -81,17 +81,8 @@ export function TrainingHubView({ initialTab = 'dashboard', onStartMockInterview
   return (
     <div className="space-y-6 animate-fadeIn pb-12">
       {/* Header */}
-      <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-1">
-            <BookOpen className="w-4 h-4 text-emerald-700" />
-            <span>Campus Placement Skill Engine</span>
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-950">Training & Placement Preparation</h1>
-          <p className="text-xs text-slate-600 mt-1">
-            Build the skills you need to win the opportunities you want.
-          </p>
-        </div>
+      <div className="view-heading">
+        <h1>Training & prep</h1>
 
         {/* Navigation Tabs */}
         <div className="flex p-1 rounded-xl bg-slate-100 border border-slate-200">
@@ -114,7 +105,7 @@ export function TrainingHubView({ initialTab = 'dashboard', onStartMockInterview
       {/* TAB 1: DASHBOARD */}
       {activeTab === 'dashboard' && (
         <div className="space-y-6">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+          <div className="training-stats">
             <div className="p-4 rounded-2xl bg-white border border-slate-200 text-center shadow-xs">
               <span className="text-[11px] font-semibold text-slate-500">Training Progress</span>
               <div className="text-2xl font-bold text-emerald-800 mt-1">{trainingStats.overallProgress}%</div>

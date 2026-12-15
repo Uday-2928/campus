@@ -43,7 +43,7 @@ export function SkillGapAndRoadmapView({ initialTab = 'all', onNavigateToTrainin
       { name: "Redis & Distributed Caching", status: "missing", required: "Basic", current: "None", impact: "+6% Match Boost", action: "Caching Modules" },
     ],
     "VLSI Design Specialist": [
-      { name: "Digital Logic & Circuit Design", status: "matched", required: "Advanced", current: "Verified (8.84 CGPA)", impact: "Matched", action: "Verified" },
+      { name: "Digital Logic & Circuit Design", status: "matched", required: "Advanced", current: "Verified", impact: "Matched", action: "Verified" },
       { name: "C & Assembly Fundamentals", status: "matched", required: "Advanced", current: "Advanced (2.5 yrs)", impact: "Matched", action: "Verified" },
       { name: "Microprocessor Architecture", status: "matched", required: "Intermediate", current: "Coursework Verified", impact: "Matched", action: "Verified" },
       { name: "Verilog / SystemVerilog HDL", status: "missing", required: "Intermediate", current: "Beginner", impact: "+15% Match Boost", action: "Verilog Coding Lab" },
@@ -70,17 +70,8 @@ export function SkillGapAndRoadmapView({ initialTab = 'all', onNavigateToTrainin
   return (
     <div className="space-y-6 animate-fadeIn pb-12">
       {/* Header Banner */}
-      <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-1">
-            <Compass className="w-4 h-4 text-emerald-700" />
-            <span>AI Guided Trajectory & Benchmarking</span>
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-950">Skill Gap Analysis & Career Roadmap</h1>
-          <p className="text-xs text-slate-600 mt-1">
-            Intelligently benchmark your branch coursework and projects against active recruiters from LinkedIn, Naukri, and Google Jobs.
-          </p>
-        </div>
+      <div className="view-heading">
+        <h1>Skills & career roadmap</h1>
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex p-1 rounded-xl bg-slate-100 border border-slate-200">

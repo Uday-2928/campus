@@ -72,17 +72,8 @@ export function MockInterviewView() {
   return (
     <div className="space-y-6 animate-fadeIn pb-12">
       {/* Header */}
-      <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-1">
-            <Bot className="w-4 h-4 text-emerald-700" />
-            <span>AI Real-time Evaluation</span>
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-950">AI Spoken & Mock Interview Simulator</h1>
-          <p className="text-xs text-slate-600 mt-1">
-            Real-time conversational evaluation across Technical Accuracy, Communication, and Confidence.
-          </p>
-        </div>
+      <div className="view-heading">
+        <h1>Mock interview</h1>
 
         {!sessionActive && (
           <button

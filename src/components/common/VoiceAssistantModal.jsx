@@ -201,7 +201,7 @@ export function VoiceAssistantModal({ isOpen, onClose, onNavigate }) {
 
   const presetQueries = [
     "Welcome to Campus Pilot: What are my top opportunities?",
-    "What campus drives match my 8.84 CGPA best?",
+    "What campus drives match my CGPA best?",
     "How can I improve my ATS resume score to 95%?",
     "Recommend internships at NVIDIA and Google",
     "Explain my 7-day preparation streak and XP",
@@ -233,18 +233,9 @@ export function VoiceAssistantModal({ isOpen, onClose, onNavigate }) {
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="font-extrabold text-sm text-slate-900">Campus Pilot — Voice Career Agent</h3>
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-extrabold border border-blue-200 flex items-center gap-1 shadow-2xs">
-                  <Sparkles className="w-2.5 h-2.5 text-blue-600" /> Bunty AI Voice (en-IN)
-                </span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold border border-emerald-200 flex items-center gap-1 shadow-2xs">
-                  <Cpu className="w-2.5 h-2.5" /> NVIDIA NIM • Llama 3.2
-                </span>
+                <h3 className="font-extrabold text-sm text-slate-900">Voice assistant</h3>
               </div>
-              <p className="text-[11px] text-slate-500 font-medium">
-                Welcome to Campus Pilot! Spoken Intelligence & Navigation Powered by Bunty AI & NVIDIA NIM
-              </p>
+              <p className="text-xs text-slate-600">Bunty · English (India)</p>
             </div>
           </div>
 
@@ -272,7 +263,7 @@ export function VoiceAssistantModal({ isOpen, onClose, onNavigate }) {
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+              aria-label="Close voice assistant" className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -308,16 +299,8 @@ export function VoiceAssistantModal({ isOpen, onClose, onNavigate }) {
         {/* AI Spoken Response Card */}
         <div className="p-6 overflow-y-auto space-y-5 flex-1">
           {/* Bunty HD Studio Voice Narration Banner */}
-          <div className="p-3.5 rounded-2xl bg-emerald-50 text-emerald-800 text-xs font-bold flex items-center justify-between shadow-sm">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-                <Radio className={`w-4 h-4 text-cyan-200 ${isPlayingStudioTour ? 'animate-pulse' : ''}`} />
-              </div>
-              <div>
-                <strong className="text-xs font-bold block leading-tight">Bunty HD Studio Voice Narration</strong>
-                <span className="text-[10px] text-blue-100 font-medium">Clean 48kHz Neural Voice • Indian English Accent • Studio Quality</span>
-              </div>
-            </div>
+          <div className="flex flex-wrap gap-2 items-center justify-between text-sm">
+            <span>Campus audio tour</span>
             <button
               onClick={toggleBuntyStudioTour}
               className="px-3 py-1.5 rounded-xl bg-white text-blue-700 hover:bg-blue-50 font-extrabold text-xs shadow-xs transition-transform hover:scale-105 active:scale-95 flex items-center gap-1.5 shrink-0"
@@ -327,52 +310,10 @@ export function VoiceAssistantModal({ isOpen, onClose, onNavigate }) {
             </button>
           </div>
 
-          {/* Welcome to Campus Pilot - Voice Instructions Card */}
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50/80 via-indigo-50/60 to-cyan-50/80 border border-blue-200 shadow-2xs space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-blue-950 flex items-center gap-1.5 uppercase tracking-wide">
-                <Compass className="w-4 h-4 text-blue-600" />
-                <span>Welcome to Campus Pilot — Voice Instructions</span>
-              </span>
-              <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-extrabold border border-blue-200">
-                Quick Guide
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-700">
-              <div className="flex items-start gap-2 bg-white/90 p-2.5 rounded-xl border border-blue-100">
-                <span className="w-5 h-5 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-[10px]">1</span>
-                <div>
-                  <strong className="text-slate-900 block font-bold">Tap & Speak</strong>
-                  <span>Tap the blinking AI visor core or microphone to ask your questions aloud.</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2 bg-white/90 p-2.5 rounded-xl border border-blue-100">
-                <span className="w-5 h-5 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center shrink-0 text-[10px]">2</span>
-                <div>
-                  <strong className="text-slate-900 block font-bold">NVIDIA NIM Brain</strong>
-                  <span>Llama 3.2 analyzes your ECE skills, 8.84 CGPA, and placement cutoffs.</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2 bg-white/90 p-2.5 rounded-xl border border-blue-100">
-                <span className="w-5 h-5 rounded-full bg-cyan-600 text-white font-bold flex items-center justify-center shrink-0 text-[10px]">3</span>
-                <div>
-                  <strong className="text-slate-900 block font-bold">Voice Navigation</strong>
-                  <span>Say "Open Campus Drives" or "Check ATS" to jump across the portal.</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2 bg-white/90 p-2.5 rounded-xl border border-blue-100">
-                <span className="w-5 h-5 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0 text-[10px]">4</span>
-                <div>
-                  <strong className="text-slate-900 block font-bold">Spoken Guidance</strong>
-                  <span>Real-time voice reading synthesis with soundwave frequency sync.</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          <details className="text-sm">
+            <summary>How to use voice commands</summary>
+            <p className="mt-2">Tap the microphone and say “Open campus drives” or “Check ATS”. You can also ask about your skills and placement cutoffs. Use the speaker button to mute spoken answers.</p>
+          </details>
 
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
             <div className="flex items-center justify-between">
@@ -439,12 +380,12 @@ export function VoiceAssistantModal({ isOpen, onClose, onNavigate }) {
 
         {/* Footer */}
         <div className="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-xs text-slate-500 font-medium">
-          <span>Powered by SpeechSynthesis & Neural Matching Core</span>
+          <span>Voice controls</span>
           <button
             onClick={onClose}
             className="px-4 py-2 rounded-xl bg-white hover:bg-slate-200 text-slate-800 font-bold border border-slate-200 transition-colors"
           >
-            Close Voice Assistant
+            Close
           </button>
         </div>
       </div>

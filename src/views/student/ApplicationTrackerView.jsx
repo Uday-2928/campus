@@ -78,17 +78,8 @@ export function ApplicationTrackerView({
   return (
     <div className="space-y-6 animate-fadeIn pb-12">
       {/* Header Banner */}
-      <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-1">
-            <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-            <span>Placement Funnel Management</span>
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-950">My Applications Tracker</h1>
-          <p className="text-xs text-slate-600 mt-1">
-            Real-time tracking of assessment rounds, technical interviews, and placement offers across campus drives and external portals.
-          </p>
-        </div>
+      <div className="view-heading">
+        <h1>My applications</h1>
 
         <div className="flex items-center gap-3">
           <div className="text-xs text-slate-700 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200 font-semibold flex items-center gap-2">

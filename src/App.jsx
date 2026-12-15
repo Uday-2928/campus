@@ -115,12 +115,16 @@ export default function App() {
 
   // Student active screen
   const [currentStudentScreen, setCurrentStudentScreen] = useState('dashboard');
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [portalMode, currentStudentScreen]);
+
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   // Active student state
   const [currentStudent, setCurrentStudent] = useState({
     ...studentProfile,
-    activeResumeName: 'Aarav_Sharma_ECE_AI_Resume_v1.pdf'
+    activeResumeName: 'Resume.pdf'
   });
 
   const handleStudentAuthSuccess = (registeredData) => {
@@ -219,9 +223,33 @@ export default function App() {
     }
   };
 
-  const handleShareOpportunity = (opp) => {
-    addToast('info', 'Link Copied', `Sharable link for "${opp.title}" copied to clipboard.`);
+  const handleShareOpportunity = async (opp) => {
+    const link = opp.applyLink;
+    if (!link || !navigator.clipboard) {
+      addToast('info', 'Sharing unavailable', 'Open the listing to check the source.');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(link);
+      addToast('success', 'Link copied', 'The listing source is on your clipboard.');
+    } catch {
+      addToast('error', 'Copy failed', 'Check your browser clipboard permissions.');
+    }
   };
+
+  useEffect(() => {
+    if (portalMode !== 'portal_student') return;
+    const shortcut = event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setMobileSidebarOpen(false);
+        setIsSearchOpen(true);
+      }
+      if (event.key === 'Escape') setIsSearchOpen(false);
+    };
+    window.addEventListener('keydown', shortcut);
+    return () => window.removeEventListener('keydown', shortcut);
+  }, [portalMode]);
 
   const handleAskAIAboutOpp = (prompt) => {
     setAiAssistantInitialQuery(prompt);
@@ -268,7 +296,9 @@ export default function App() {
             }
             setPortalMode('auth_admin');
           }}
-          onExploreDirectly={() => {
+          onExploreDirectly={(screen = 'dashboard', role = null) => {
+            setCurrentStudentScreen(screen);
+            setSelectedDetailsOpp(role);
             setUserRole('student');
             setPortalMode('portal_student');
           }}
@@ -430,6 +460,7 @@ export default function App() {
           student={currentStudent}
           userRole={userRole}
           onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
+          onOpenChat={() => setIsAiFloatingOpen(true)}
           onOpenSearch={() => setIsSearchOpen(true)}
           onOpenNotifications={() => setCurrentStudentScreen('notifications')}
           unreadNotificationsCount={notificationsData.filter(n => n.unread).length}
@@ -437,6 +468,8 @@ export default function App() {
           onLogout={() => {
             signOutStudent();
             setUserRole(null);
+            setCurrentStudentScreen('dashboard');
+            setIsAiFloatingOpen(false);
             setPortalMode('landing');
           }}
           onNavigateToProfile={() => setCurrentStudentScreen('my_profile')}
@@ -451,6 +484,7 @@ export default function App() {
         <main className="p-4 sm:p-6 lg:p-8 flex-1 max-w-7xl mx-auto w-full">
           {currentStudentScreen === 'dashboard' && (
             <DashboardHome
+              isLive={isLiveOpportunities} applicationCount={applications.length}
               student={currentStudent}
               opportunities={opportunities}
               onNavigate={(screen) => setCurrentStudentScreen(screen)}
