@@ -1,10 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Search, Filter, Sparkles, Briefcase, GraduationCap,
-  Laptop, Trophy, Calendar, Award, BookOpen, Bookmark,
-  ArrowUpDown, SlidersHorizontal, Check, RefreshCw,
-  Landmark, Loader2, Wifi, WifiOff, ExternalLink, Key
-} from 'lucide-react';
+import { Search, RefreshCw } from 'lucide-react';
 import { OpportunityCard } from '../../components/common/OpportunityCard';
 import { RapidApiKeyModal } from '../../components/common/RapidApiKeyModal';
 
@@ -41,16 +36,16 @@ export function OpportunitiesView({
   const opportunitiesData = opportunities;
 
   const categories = [
-    { id: 'All', label: 'All Opportunities', icon: Sparkles },
-    { id: 'Campus Drives', label: 'Campus Drives', icon: GraduationCap },
-    { id: 'Jobs', label: 'Jobs For You', icon: Briefcase },
-    { id: 'Internships', label: 'Internships', icon: Laptop },
-    { id: 'Hackathons', label: 'Hackathons', icon: Trophy },
-    { id: 'Workshops', label: 'Workshops & Events', icon: Calendar },
-    { id: 'Scholarships', label: 'Scholarships', icon: Award },
-    { id: 'Research', label: 'Research Fellowships', icon: BookOpen },
-    { id: 'Govt. Jobs', label: 'Govt. & Public Sector', icon: Landmark },
-    { id: 'Saved', label: 'Saved Opportunities', icon: Bookmark }
+    { id: 'All', label: 'All Opportunities' },
+    { id: 'Campus Drives', label: 'Campus Drives' },
+    { id: 'Jobs', label: 'Jobs For You' },
+    { id: 'Internships', label: 'Internships' },
+    { id: 'Hackathons', label: 'Hackathons' },
+    { id: 'Workshops', label: 'Workshops & Events' },
+    { id: 'Scholarships', label: 'Scholarships' },
+    { id: 'Research', label: 'Research Fellowships' },
+    { id: 'Govt. Jobs', label: 'Govt. & Public Sector' },
+    { id: 'Saved', label: 'Saved Opportunities' }
   ];
 
   const filteredOpportunities = (opportunitiesData || []).filter(opp => {
@@ -65,7 +60,7 @@ export function OpportunitiesView({
     if ((opp.match || 0) < minMatchScore) return false;
 
     if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
+      const q = searchQuery.trim().toLowerCase();
       const matchesTitle = (opp.title || '').toLowerCase().includes(q);
       const matchesOrg = (opp.organization || '').toLowerCase().includes(q);
       const matchesSkills = Array.isArray(opp.skills) && opp.skills.some(s => String(s).toLowerCase().includes(q));
@@ -78,173 +73,61 @@ export function OpportunitiesView({
 
   return (
     <div className="space-y-6 animate-fadeIn pb-12">
-      {/* Header Banner */}
-      <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="section-head">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-1">
-            <Sparkles className="w-4 h-4 text-emerald-700" />
-            <span>Campus Opportunity Discovery</span>
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-950">Find Your Next Opportunity</h1>
-          <p className="text-xs text-slate-600 mt-1">
-            {isLive
-              ? 'Live listings from LinkedIn, Naukri, Google Jobs & Unstop — updated jobs with real deadlines.'
-              : 'Personalized campus drives, internships, and hackathons tailored to your coursework and skill profile.'}
+          <h1 className="text-3xl font-semibold tracking-tight">Opportunities</h1>
+          <p role="status" className="mt-2 text-sm text-slate-600">
+            {isLoading ? 'Checking for listings…' : (isLive ? 'Live listings' : 'Sample listings') + ' · ' + filteredOpportunities.length + ' results'}
           </p>
-          {/* Live data indicator & API Status */}
-          <div className="flex flex-wrap items-center gap-2 mt-2">
-            {isLoading ? (
-              <span className="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-600" />
-                Querying live listings from LinkedIn, Naukri, Google Jobs & Unstop…
-              </span>
-            ) : isLive ? (
-              <span className="flex items-center gap-1.5 text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-300 px-2.5 py-0.5 rounded-full font-bold">
-                <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-                Live API Active — LinkedIn · Naukri · Google Jobs · Unstop ({opportunitiesData.length} Real Listings)
-              </span>
-            ) : (
-              <span className="flex items-center gap-1.5 text-[11px] bg-amber-50 text-amber-800 border border-amber-300 px-2.5 py-0.5 rounded-full font-semibold">
-                <WifiOff className="w-3 h-3" />
-                Verified Baseline Mode ({opportunitiesData.length} Opportunities with dynamic deadlines)
-              </span>
-            )}
-
-            {apiStatus?.keyMasked && apiStatus.keyMasked !== 'None' && (
-              <span className="text-[10px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md border border-slate-200 font-mono">
-                Key: {apiStatus.keyMasked}
-              </span>
-            )}
-
-            {onTestApi && (
-              <button
-                onClick={onTestApi}
-                className="text-[10px] font-bold text-emerald-800 hover:text-emerald-950 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 rounded-md transition-colors flex items-center gap-1"
-                title="Verify RapidAPI key connection live"
-              >
-                <span>Check API</span>
-              </button>
-            )}
-
-            <button
-              onClick={() => setIsApiKeyModalOpen(true)}
-              className="text-[10px] font-bold text-slate-700 hover:text-emerald-900 bg-white hover:bg-slate-50 border border-slate-300 px-2.5 py-0.5 rounded-md transition-colors flex items-center gap-1 shadow-2xs"
-              title="Open RapidAPI / JSearch Key Settings & Subscription Guide"
-            >
-              <Key className="w-3 h-3 text-slate-500" />
-              <span>Configure Key</span>
-            </button>
-          </div>
-
-          {apiStatus?.tested && (
-            <div
-              onClick={() => !apiStatus.isWorking && setIsApiKeyModalOpen(true)}
-              className={`mt-2 text-[11px] px-3 py-1.5 rounded-xl border flex items-center justify-between gap-2 max-w-xl transition-all ${
-                apiStatus.isWorking
-                  ? 'bg-emerald-50/80 border-emerald-300 text-emerald-900 font-medium'
-                  : 'bg-rose-50/80 border-rose-300 text-rose-900 font-medium cursor-pointer hover:bg-rose-100/80 hover:border-rose-400'
-              }`}
-              title={!apiStatus.isWorking ? 'Click to view diagnosis and fix RapidAPI key' : ''}
-            >
-              <div className="flex items-center gap-2">
-                <span>{apiStatus.message}</span>
-                {!apiStatus.isWorking && (
-                  <span className="text-[10px] font-bold underline text-rose-800 shrink-0">
-                    Fix / Configure →
-                  </span>
-                )}
-              </div>
-              {apiStatus.latency > 0 && <span className="font-mono text-[10px] text-slate-500 shrink-0">{apiStatus.latency}ms</span>}
-            </div>
-          )}
         </div>
-
-        <div className="flex flex-col items-end gap-2">
-          <div className="flex items-center gap-2 text-xs text-slate-700 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
-            <span className="font-bold text-emerald-800">{isLoading ? '…' : filteredOpportunities.length}</span>
-            <span>Matching Opportunities Available</span>
-          </div>
-          {onRefresh && (
-            <button
-              onClick={onRefresh}
-              disabled={isLoading}
-              className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 hover:text-emerald-700 border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-300 px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50"
-            >
-              <RefreshCw className={`w-3 h-3 ${isLoading ? 'animate-spin' : ''}`} />
-              Refresh Jobs
-            </button>
-          )}
-        </div>
+        {onRefresh && <button className="text-link" onClick={onRefresh} disabled={isLoading}>
+          <RefreshCw size={15}/>Refresh
+        </button>}
       </div>
-
-      {/* Category Pills Bar */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-        {categories.map((cat) => {
-          const Icon = cat.icon;
-          const isSelected = selectedCategory === cat.id;
-          return (
-            <button
-              key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-2 transition-colors shrink-0 ${
-                isSelected
-                  ? 'bg-emerald-800 text-white shadow-xs'
-                  : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border border-slate-200'
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{cat.label}</span>
-              <span className={`px-1.5 py-0.5 rounded-md text-[10px] font-semibold ${
-                isSelected
-                  ? 'bg-emerald-950/40 text-emerald-50'
-                  : 'bg-slate-100 text-slate-600'
-              }`}>
-                {cat.id === 'All'
-                  ? (opportunitiesData || []).length
-                  : cat.id === 'Saved'
-                  ? (savedOpportunityIds || []).length
-                  : (opportunitiesData || []).filter(o => o.category === cat.id || o.type === cat.id).length}
-              </span>
-            </button>
-          );
-        })}
+      <div className="filters">
+        <label><Search size={18}/>
+          <input type="search" aria-label="Search opportunities" placeholder="Role, company, skill or city"
+            value={searchQuery} onChange={e => setSearchQuery(e.target.value)}/>
+        </label>
+        <select aria-label="Category" value={selectedCategory} onChange={e => setSelectedCategory(e.target.value)}>
+          {categories.map(cat => (
+            <option key={cat.id} value={cat.id}>
+              {cat.label} ({cat.id === 'All' ? opportunitiesData.length : cat.id === 'Saved'
+                ? savedOpportunityIds.length
+                : opportunitiesData.filter(o => o.category === cat.id || o.type === cat.id).length})
+            </option>
+          ))}
+        </select>
+        <select aria-label="Work mode" value={selectedWorkMode} onChange={e => setSelectedWorkMode(e.target.value)}>
+          <option value="All">All modes</option>
+          {[...new Set(['Hybrid','On-site','Online', ...opportunitiesData.map(o => o.mode).filter(Boolean)])].map(mode =>
+            <option key={mode}>{mode}</option>
+          )}
+        </select>
+        <select aria-label="Minimum match" value={minMatchScore} onChange={e => setMinMatchScore(Number(e.target.value))}>
+          <option value={0}>Any match</option>
+          <option value={80}>80% or more</option>
+          <option value={90}>90% or more</option>
+        </select>
       </div>
-
-      {/* Search & Filter Controls */}
-      <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col md:flex-row items-center gap-3">
-        <div className="relative flex-1 w-full">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search internships, jobs, hackathons by title, company, or skills..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-blue-500"
-          />
-        </div>
-
-        <div className="flex items-center gap-2 w-full md:w-auto">
-          <select
-            value={selectedWorkMode}
-            onChange={(e) => setSelectedWorkMode(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 font-semibold focus:outline-none focus:border-blue-500 flex-1 md:flex-initial"
-          >
-            <option value="All">All Modes</option>
-            <option value="Hybrid">Hybrid</option>
-            <option value="On-site">On-site</option>
-            <option value="Online">Online / Virtual</option>
-          </select>
-
-          <select
-            value={minMatchScore}
-            onChange={(e) => setMinMatchScore(Number(e.target.value))}
-            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 font-semibold focus:outline-none focus:border-blue-500 flex-1 md:flex-initial"
-          >
-            <option value={0}>Any Match %</option>
-            <option value={80}>≥ 80% Match</option>
-            <option value={90}>≥ 90% Match Only</option>
-          </select>
-        </div>
+      <div className="source-settings">
+        <details>
+          <summary>Listing sources & settings</summary>
+          <p>LinkedIn, Naukri, Google Jobs and Unstop</p>
+          {apiStatus?.keyMasked && <p>API key · {apiStatus.keyMasked}</p>}
+          <div className="flex flex-wrap gap-5">
+            {onTestApi && <button className="text-link" onClick={onTestApi}>Check API</button>}
+            <button className="text-link" onClick={() => setIsApiKeyModalOpen(true)}>Configure key</button>
+          </div>
+          {apiStatus?.tested && <p role="status">{apiStatus.message} {apiStatus.latency > 0 && apiStatus.latency + 'ms'}</p>}
+        </details>
+        {(searchQuery || selectedWorkMode !== 'All' || minMatchScore || selectedCategory !== 'All') ?
+          <button className="text-link" onClick={() => {
+            setSearchQuery('');
+            setMinMatchScore(0);
+            setSelectedWorkMode('All');
+            setSelectedCategory('All');
+          }}>Reset filters</button> : null}
       </div>
 
       {/* Grid of Opportunity Cards */}
@@ -285,7 +168,7 @@ export function OpportunitiesView({
           <h3 className="font-bold text-slate-800 text-base mb-1">
             {selectedCategory === 'Saved' 
               ? "No saved opportunities yet" 
-              : "We're still looking. Complete your profile to improve recommendations."}
+              : "No opportunities match these filters."}
           </h3>
           <p className="text-xs text-slate-500 max-w-sm mx-auto mb-4">
             {selectedCategory === 'Saved'
@@ -294,7 +177,7 @@ export function OpportunitiesView({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="listings">
           {filteredOpportunities.map((opp) => (
             <OpportunityCard
               key={opp.id}

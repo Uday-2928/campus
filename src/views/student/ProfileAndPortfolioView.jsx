@@ -69,7 +69,7 @@ export function ProfileAndPortfolioView({
     }
   }, [profile?.email]);
 
-  const initials = (profile?.name || 'Aarav Sharma')
+  const initials = (profile?.name || 'Student')
     .split(' ')
     .filter(Boolean)
     .map(w => w[0])
@@ -135,17 +135,8 @@ export function ProfileAndPortfolioView({
   return (
     <div className="space-y-6 animate-fadeIn pb-12">
       {/* Header & Tabs */}
-      <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-1">
-            <User className="w-4 h-4 text-emerald-700" />
-            <span>Student Career Capital</span>
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-950">Profile, Assets & Portfolio</h1>
-          <p className="text-xs text-slate-600 mt-1">
-            Manage your verified academic records, multi-track resumes, project repositories, and credentials.
-          </p>
-        </div>
+      <div className="view-heading">
+        <h1>Profile & portfolio</h1>
 
         <div className="flex p-1 rounded-xl bg-slate-100 border border-slate-200 overflow-x-auto no-scrollbar">
           {[
@@ -175,9 +166,9 @@ export function ProfileAndPortfolioView({
       {activeTab === 'profile' && (
         <div className="space-y-6">
           <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+            <div className="flex items-center justify-between flex-wrap gap-4 pb-4 border-b border-slate-100">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-slate-900 flex items-center justify-center text-white font-bold text-xl shadow-xs">
+                <div className="shrink-0 w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center text-white font-bold text-xl shadow-xs">
                   {initials}
                 </div>
                 <div>
@@ -304,32 +295,6 @@ export function ProfileAndPortfolioView({
       {/* TAB 2: MY RESUMES */}
       {activeTab === 'resumes' && (
         <div className="space-y-4">
-          {/* Isolated Student Resume Database Status Banner */}
-          <div className="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-800 text-white flex items-center justify-center shrink-0">
-                <HardDrive className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-emerald-950 text-sm">Personal Resume Database</span>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-900 text-[10px] font-bold">
-                    Dedicated Store
-                  </span>
-                </div>
-                <div className="text-slate-600 text-[11px] mt-0.5">
-                  Database: <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-emerald-300 text-emerald-900 font-semibold">{getStudentResumeDbKey(profile.email)}</code>
-                  <span className="ml-2 font-medium">({profile.resumes?.length || 0} resume files stored)</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="text-[11px] text-emerald-800 font-medium bg-white/80 px-3 py-1.5 rounded-xl border border-emerald-200 flex items-center gap-1.5 self-start sm:self-auto">
-              <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
-              <span>Isolated Per-User Data Partition</span>
-            </div>
-          </div>
-
           {/* Prominent Upload Resume Card */}
           <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-4">
@@ -338,7 +303,7 @@ export function ProfileAndPortfolioView({
               </div>
               <div>
                 <h4 className="font-bold text-sm text-slate-950">Upload Your Resume (PDF, DOCX)</h4>
-                <p className="text-xs text-slate-600">Select any resume file to store in your private resume database and analyze ATS readiness.</p>
+                <p className="text-xs text-slate-600">Save a resume and check its ATS score.</p>
               </div>
             </div>
 

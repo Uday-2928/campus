@@ -13,7 +13,7 @@ export function FloatingAIAssistant({ isOpen, onToggle, initialQuery }) {
       id: 'm1',
       sender: 'ai',
       time: 'Just now',
-      text: `Welcome to Campus Pilot! 👋 I'm Bunty, your AI Campus Career Operating Agent powered by NVIDIA NIM (Llama 3.2). I've analyzed your ECE background (8.84 CGPA) and target role as an AI Systems Engineer.\n\nHow can I help accelerate your career today?`
+      text: `How can I help with your resume, applications or interview preparation?`
     }
   ]);
   const [input, setInput] = useState('');
@@ -154,7 +154,7 @@ export function FloatingAIAssistant({ isOpen, onToggle, initialQuery }) {
       speakText(replyText);
     } catch (err) {
       console.error("NVIDIA career advisor error:", err);
-      const fallback = `I analyzed your query in context of your academic record at NIT (ECE, 8.84 CGPA) and your career target of ${studentProfile.targetRole}. Your Career Readiness is currently 78/100. Google DeepMind (₹28-34 LPA, Oct 18) and NVIDIA Labs Intern (₹85k/mo) are your highest probability targets.`;
+      const fallback = `I could not reach the assistant. Try again or open the training and opportunities sections.`;
       setMessages((prev) => [
         ...prev,
         {
@@ -186,30 +186,8 @@ export function FloatingAIAssistant({ isOpen, onToggle, initialQuery }) {
 
   return (
     <>
-      {!isOpen && (
-        <button
-          onClick={onToggle}
-          className="fixed bottom-6 right-6 z-40 p-3.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 text-white shadow-xl shadow-blue-500/30 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2.5 group border border-blue-400"
-          title="Open AI Career Agent (Blink Core)"
-        >
-          {/* Animated Blinking Face Badge */}
-          <div className="relative w-8 h-8 rounded-xl bg-slate-950 border border-cyan-400/60 flex flex-col items-center justify-center p-1 overflow-hidden shadow-inner">
-            {/* Blinking eyes */}
-            <div className="flex items-center gap-1.5 my-auto">
-              <span className="w-1.5 h-3 rounded-full bg-cyan-400 shadow-[0_0_6px_#38bdf8] animate-pulse" />
-              <span className="w-1.5 h-3 rounded-full bg-cyan-400 shadow-[0_0_6px_#38bdf8] animate-pulse" />
-            </div>
-            {/* Blinking ping beacon */}
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white animate-ping" />
-          </div>
-          <span className="font-bold text-xs tracking-wide pr-1 hidden sm:inline-block">
-            Ask Career AI
-          </span>
-        </button>
-      )}
-
       {isOpen && (
-        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[95vw] sm:w-[440px] h-[600px] max-h-[88vh] rounded-3xl bg-white border border-slate-200 shadow-2xl flex flex-col overflow-hidden animate-scaleUp text-slate-800">
+        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[440px] h-[600px] max-h-[88vh] rounded-3xl bg-white border border-slate-200 shadow-2xl flex flex-col overflow-hidden animate-scaleUp text-slate-800">
           {/* Header */}
           <div className="p-4 border-b border-slate-200 bg-slate-50/90 flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -236,7 +214,7 @@ export function FloatingAIAssistant({ isOpen, onToggle, initialQuery }) {
                     NVIDIA Llama 3.2
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 font-medium">Context: Aarav Sharma (ECE 3rd Yr)</p>
+                <p className="text-[11px] text-slate-500 font-medium">Career advice</p>
               </div>
             </div>
 

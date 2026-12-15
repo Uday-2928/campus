@@ -105,7 +105,7 @@ export function ResumeAnalyzerView({
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [selectedRole, setSelectedRole] = useState(currentStudent?.targetRole || 'AI/ML Engineer');
   const [uploadedFileName, setUploadedFileName] = useState(
-    currentStudent?.activeResumeName || `${(currentStudent?.name || 'Aarav Sharma').replace(/\s+/g, '_')}_Resume.pdf`
+    currentStudent?.activeResumeName || `${(currentStudent?.name || 'Student').replace(/\s+/g, '_')}_Resume.pdf`
   );
   const [fileSize, setFileSize] = useState('1.4 MB');
   const [customAddedKeywords, setCustomAddedKeywords] = useState([]);
@@ -114,9 +114,9 @@ export function ResumeAnalyzerView({
   const [inputMode, setInputMode] = useState('upload'); // 'upload' | 'paste'
   const fileInputRef = useRef(null);
 
-  const initialResumeContent = `Candidate Name: ${currentStudent?.name || 'Aarav Sharma'}
+  const initialResumeContent = `Candidate Name: ${currentStudent?.name || 'Student'}
 Target Domain: ${currentStudent?.targetRole || 'AI/ML Engineer'}
-College & Education: ${currentStudent?.college || 'National Institute of Technology'}, ${currentStudent?.degree || 'B.Tech'} in ${currentStudent?.branch || 'ECE'} (${currentStudent?.cgpa || '8.84'} CGPA)
+College & Education: ${currentStudent?.college || 'National Institute of Technology'}, ${currentStudent?.degree || 'B.Tech'} in ${currentStudent?.branch || 'ECE'} (${currentStudent?.cgpa || '—'} CGPA)
 Key Technical Skills: ${currentStudent?.skills?.map(s => typeof s === 'string' ? s : s.name).join(', ') || 'Python, C++, Machine Learning, OpenCV, Git, Linux'}
 Projects & Experience:
 - Built real-time autonomous edge object detection pipeline using YOLOv8 and NVIDIA Jetson Nano, reducing latency by 34%.
@@ -139,7 +139,7 @@ Projects & Experience:
     missingKeywords: ["Docker", "Kubernetes", "CI/CD Pipelines", "SQL Relational Queries"],
     strengths: [
       `Strong core competency in verified tools: Python, C/Embedded C, OpenCV, and Machine Learning.`,
-      `High academic standing (${currentStudent?.cgpa || '8.84'} CGPA from ${currentStudent?.college || 'Engineering Institute'}) surpasses 95% of campus cutoff benchmarks.`,
+      `High academic standing (${currentStudent?.cgpa || '—'} CGPA from ${currentStudent?.college || 'Engineering Institute'}) surpasses 95% of campus cutoff benchmarks.`,
       `Hands-on edge robotics and computer vision project with quantified latency metrics.`
     ],
     areasToImprove: [
@@ -242,7 +242,7 @@ Projects & Experience:
       runDeepAnalysis(textToUse, selectedRole);
 
       // Automatically create / save to this student's separate resume database!
-      const saveRes = saveResumeToStudentDatabase(currentStudent?.email || 'aarav.sharma@campus.edu', {
+      const saveRes = saveResumeToStudentDatabase(currentStudent?.email || studentProfile.email, {
         fileName: file.name,
         format: file.name.endsWith('.docx') ? 'DOCX' : file.name.endsWith('.doc') ? 'DOC' : file.name.endsWith('.txt') ? 'TXT' : 'PDF',
         size: sizeStr,
@@ -332,17 +332,8 @@ Output strict JSON:
       )}
 
       {/* Header & Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-white border border-slate-200 shadow-xs">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-emerald-800 uppercase tracking-wider mb-1">
-            <FileCheck className="w-4 h-4 text-emerald-800" />
-            <span>Resume Intelligence & ATS Audit</span>
-          </div>
-          <h1 className="text-2xl font-black text-slate-900">Resume & ATS Analyzer</h1>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Evaluate keyword density, ATS parseability, strengths, and role alignment
-          </p>
-        </div>
+      <div className="view-heading">
+        <h1>Resume & ATS analyzer</h1>
 
         {/* Tab switcher */}
         <div className="flex p-1 rounded-xl bg-slate-100 border border-slate-200">
@@ -355,7 +346,7 @@ Output strict JSON:
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
-            <span>Overview & Score</span>
+            <span>Overview</span>
           </button>
           <button
             onClick={() => setActiveTab('ats')}
@@ -382,7 +373,7 @@ Output strict JSON:
             }`}
           >
             <Target className="w-3.5 h-3.5" />
-            <span>Match Resume to JD</span>
+            <span>Job match</span>
           </button>
         </div>
       </div>
@@ -393,10 +384,10 @@ Output strict JSON:
           <div>
             <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
               <Upload className="w-4 h-4 text-emerald-800" />
-              <span>Resume Input & AI Analysis Controls</span>
+              <span>Your resume</span>
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Upload your resume document or paste raw text to receive customized feedback and role-aligned ATS scores.
+              Upload a file or paste text to check your fit for a role.
             </p>
           </div>
 
@@ -424,7 +415,7 @@ Output strict JSON:
         </div>
 
         {inputMode === 'upload' ? (
-          <div className="p-6 border border-dashed border-slate-300 rounded-xl bg-slate-50/60 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+          <div className="resume-file p-6 border border-dashed border-slate-300 rounded-xl bg-slate-50/60 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-xs">
                 <FileText className="w-6 h-6" />
@@ -433,12 +424,9 @@ Output strict JSON:
                 <div className="flex items-center gap-2 flex-wrap justify-center md:justify-start">
                   <span className="font-semibold text-slate-950 text-sm">{uploadedFileName}</span>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
-                    Active & Analyzed
+                    Analyzed
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 font-mono flex items-center gap-1" title="Dedicated Per-User Resume Database">
-                    <HardDrive className="w-3 h-3 text-emerald-700" />
-                    <span>DB: {getStudentResumeDbKey(currentStudent?.email)}</span>
-                  </span>
+
                 </div>
                 <p className="text-xs text-slate-500 mt-1">
                   Format: PDF/DOCX • Size: {fileSize} • Extracted {dynamicAnalysis.detectedSkills?.length || 8} skills
@@ -588,7 +576,7 @@ Output strict JSON:
             <div className="md:col-span-8 rounded-2xl bg-white border border-slate-200 p-6 space-y-4 shadow-xs">
               <div>
                 <h3 className="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Resume Strengths (Based on Your Inputs)
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Strengths
                 </h3>
                 <div className="space-y-2">
                   {dynamicAnalysis.strengths?.map((str, i) => (
@@ -942,15 +930,15 @@ Output strict JSON:
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-white p-4 rounded-xl border border-slate-200">
                 <div>
                   <span className="text-[10px] text-slate-500 block">Candidate Name</span>
-                  <span className="font-bold text-slate-900">{currentStudent?.name || "Aarav Sharma"}</span>
+                  <span className="font-bold text-slate-900">{currentStudent?.name || "Student"}</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-slate-500 block">Email & Mobile</span>
-                  <span className="font-bold text-slate-900 truncate block">{currentStudent?.email || "aarav.sharma@..."}</span>
+                  <span className="font-bold text-slate-900 truncate block">{currentStudent?.email || "Email unavailable"}</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-slate-500 block">Education / Degree</span>
-                  <span className="font-bold text-slate-900">{currentStudent?.degree || "B.Tech"} {currentStudent?.branch || "ECE"} ({currentStudent?.cgpa || "8.84"})</span>
+                  <span className="font-bold text-slate-900">{currentStudent?.degree || "B.Tech"} {currentStudent?.branch || "ECE"} ({currentStudent?.cgpa || "—"})</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-slate-500 block">Calculated Experience</span>

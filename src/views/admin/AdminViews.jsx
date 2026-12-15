@@ -24,8 +24,9 @@ import {
 
 export function AdminViews({ onSwitchToStudentPortal, onLogout }) {
   const [activeAdminTab, setActiveAdminTab] = useState('dashboard');
+  const [hasLiveData, setHasLiveData] = useState(false);
   const [opportunities, setOpportunities] = useState(initialAdminOpportunities);
-  const [dbInspectorEmail, setDbInspectorEmail] = useState('aarav.sharma@campus.edu');
+  const [dbInspectorEmail, setDbInspectorEmail] = useState('');
   const [dbOverview, setDbOverview] = useState(null);
   const [dbStudents, setDbStudents] = useState([]);
   const [dbAdmins, setDbAdmins] = useState([]);
@@ -41,7 +42,10 @@ export function AdminViews({ onSwitchToStudentPortal, onLogout }) {
   useEffect(() => {
     if (isSupabaseActive()) {
       fetchOpportunities().then(({ data }) => {
-        if (data && data.length > 0) setOpportunities(data);
+        if (data && data.length > 0) {
+          setOpportunities(data);
+          setHasLiveData(true);
+        }
       });
     }
   }, []);
@@ -121,18 +125,18 @@ export function AdminViews({ onSwitchToStudentPortal, onLogout }) {
   return (
     <div className="min-h-screen bg-[#faf9f6] text-slate-900 flex flex-col pb-12 font-sans">
       {/* Admin Top Navbar */}
-      <header className="sticky top-0 z-40 h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between shadow-xs">
+      <header className="admin-nav">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-white shadow-xs">
             <Shield className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="font-bold text-sm text-slate-950 leading-tight">CAMPUS COMMAND CENTER</h1>
-            <p className="text-[10px] text-emerald-800 font-bold uppercase tracking-wider">TPO Admin Governance</p>
+            <h1 className="font-bold text-sm text-slate-950 leading-tight">Campus Pilot</h1>
+            <p className="text-[10px] text-emerald-800 font-bold uppercase tracking-wider">Placement office</p>
           </div>
         </div>
 
-        <div className="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
+        <div className="admin-links">
           {[
             { id: 'dashboard', label: 'Dashboard' },
             { id: 'opportunities', label: 'Opportunities' },
@@ -145,6 +149,7 @@ export function AdminViews({ onSwitchToStudentPortal, onLogout }) {
             <button
               key={t.id}
               onClick={() => setActiveAdminTab(t.id)}
+              aria-current={activeAdminTab === t.id ? 'page' : undefined}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 activeAdminTab === t.id
                   ? 'bg-emerald-800 text-white shadow-xs'
@@ -162,7 +167,7 @@ export function AdminViews({ onSwitchToStudentPortal, onLogout }) {
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors border border-slate-200"
           >
             <Users className="w-3.5 h-3.5 text-slate-500" />
-            <span>Exit to Student Portal</span>
+            <span>Student portal</span>
           </button>
           <button
             onClick={onLogout}
@@ -174,11 +179,72 @@ export function AdminViews({ onSwitchToStudentPortal, onLogout }) {
         </div>
       </header>
 
-      <main className="p-6 max-w-7xl mx-auto w-full">
+      <main className="p-4 md:p-8 max-w-7xl mx-auto w-full">
+        {activeAdminTab === 'dashboard' && (
+          <section className="dash">
+            <h1>Placement dashboard</h1>
+            <p className="detail">{hasLiveData ? 'Activity across your workspace.' : 'Sample workspace · Campus opportunities and applications'}</p>
+            <div className="stats">
+              {[
+                ['Opportunities', opportunities.length],
+                ['Published', opportunities.filter(o => o.status === 'Published').length],
+                ['Applications', opportunities.reduce((count, o) => count + (Number(o.applications) || 0), 0)]
+              ].map(([label,total]) => (
+                <button key={label} onClick={() => setActiveAdminTab('opportunities')}>
+                  <span>{label}</span><strong>{total}</strong><ArrowRight size={16}/>
+                </button>
+              ))}
+            </div>
+            <div className="section-head mt-8">
+              <h2>Campus opportunities</h2>
+              <button className="action" onClick={() => setActiveAdminTab('create_opp')}>New opportunity <Plus size={16}/></button>
+            </div>
+            {opportunities.slice(0,5).map(o => (
+              <div key={o.id} className="admin-line">
+                <div><strong>{o.title}</strong><p>{o.organization}</p></div>
+                <span>{o.type}</span><span>{o.status}</span><span>{o.deadline}</span>
+              </div>
+            ))}
+            <button className="text-link" onClick={() => setActiveAdminTab('opportunities')}>Manage opportunities <ArrowRight size={16}/></button>
+          </section>
+        )}
+        {activeAdminTab === 'students' && (
+          <section className="dash">
+            <h1>Student directory</h1>
+            <p className="detail">Sample student records</p>
+            {mockStudentsList.map(student => (
+              <div key={student.id} className="admin-line">
+                <div><strong>{student.name}</strong><p>{student.rollNo}</p></div>
+                <span>{student.branch} · {student.year}</span>
+                <span>{student.cgpa} CGPA</span><span>{student.status}</span>
+              </div>
+            ))}
+          </section>
+        )}
+        {activeAdminTab === 'analytics' && (
+          <section className="dash">
+            <h1>Placement analytics</h1>
+            <p className="detail">Sample campus data</p>
+            <dl>
+              {[
+                ['Students', adminStats.totalStudents],
+                ['Active students', adminStats.activeStudents],
+                ['Published drives', adminStats.publishedDrives],
+                ['Active applications', adminStats.activeApplications],
+                ['Students placed', adminStats.placedPercentage + '%'],
+                ['Average package', adminStats.averagePackage],
+                ['Highest package', adminStats.highestPackage],
+              ].map(([label,value]) => (
+                <div className="admin-line" key={label}><dt>{label}</dt><dd><strong>{value}</strong></dd></div>
+              ))}
+            </dl>
+          </section>
+        )}
+
         {/* VIEW 1: OPPORTUNITIES MANAGER */}
         {activeAdminTab === 'opportunities' && (
           <div className="space-y-6">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap gap-4 items-center justify-between">
               <div>
                 <h3 className="font-bold text-slate-950">Active Campus Opportunities</h3>
                 <p className="text-xs text-slate-500 mt-1">Manage drives, internships, and tests.</p>
